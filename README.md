@@ -6,11 +6,13 @@
 - **Section:** IV-BSIT B
 - **Course:** ELEC 3 - Node.js
 
+
 ## Project Description
 
 This repository contains my individual Node.js programming activities for ELEC 3.
 
-The activities cover different Node.js concepts, including project setup, npm package management, CommonJS modules, mathematical functions, command-line arguments, error handling, and file management using built-in Node.js modules.
+The activities cover different Node.js concepts, including project setup, npm package management, CommonJS modules, mathematical functions, command-line arguments, error handling, file management using built-in Node.js modules, HTTP servers, routing, HTTP requests and responses, status codes, and response headers.
+
 
 ## Set 1 - Node.js Fundamentals
 
@@ -20,11 +22,15 @@ The activities cover different Node.js concepts, including project setup, npm pa
 
 - [N3: File Manager with fs and path](set1/n3-file-manager/) - A command-line file manager that uses the built-in fs and path modules to create, read, update, delete, and list text files. It also displays file information and handles missing files.
 
+
 ## Set 2 - Advanced Node.js
 
-- N4: Server (Pending)
-- N5: API (Pending)
-- N6: Middleware (Pending)
+- [N4: Basic HTTP Server](set2/n4-server/) - A basic web server that uses the built-in Node.js http module to display Home, About, and Contact pages. It also handles unknown URLs and returns appropriate HTTP status codes and response headers.
+
+- N5: REST-style API (Pending)
+
+- N6: Middleware and API Testing (Pending)
+
 
 ## How to Run the Programs
 
@@ -193,6 +199,76 @@ node set1/n3-file-manager/index.js read missing.txt
 node set1/n3-file-manager/index.js delete missing.txt
 ```
 
+
+### N4 - Basic HTTP Server
+
+1. Make sure Node.js is installed.
+2. Open a terminal in the repository's root folder.
+3. Start the HTTP server:
+
+   ```powershell
+   node set2/n4-server/index.js
+   ```
+
+4. Open a web browser and visit the following URLs.
+
+**Home Page**
+
+http://localhost:8000/
+
+**About Page**
+
+http://localhost:8000/about
+
+**Contact Page**
+
+http://localhost:8000/contact
+
+**Page Not Found**
+
+http://localhost:8000/invalid
+
+The program creates a local HTTP server that listens on port 8000 and displays different pages depending on the requested URL.
+
+**File used:**
+
+- `index.js` - Contains the HTTP server, URL routing, response content, HTTP status codes, and response headers.
+
+The program uses the built-in Node.js `http` module and does not require additional npm packages.
+
+It uses `http.createServer()` to create the server, `req.url` to identify the requested URL, `res.writeHead()` to set the HTTP status code and response headers, and `res.end()` to send the response.
+
+**HTTP Status Codes**
+
+- `200 OK` - Indicates that the requested page was successfully returned.
+- `404 Not Found` - Indicates that the requested page does not exist.
+
+All responses use the `text/html; charset=utf-8` Content-Type header.
+
+**Error Handling**
+
+When the user visits an unknown URL, the server returns a 404 status code and displays a Page not found message.
+
+Example:
+
+http://localhost:8000/invalid
+
+**HTTP Status Verification**
+
+Open a second terminal while the server is running and execute:
+
+```powershell
+curl.exe -i http://localhost:8000/
+curl.exe -i http://localhost:8000/about
+curl.exe -i http://localhost:8000/contact
+curl.exe -i http://localhost:8000/invalid
+```
+
+The commands display the HTTP response headers, status codes, and response content.
+
+To stop the server, press `Ctrl + C` in the terminal where the server is running.
+
+
 ## Screenshots
 
 ### N1 - Project Setup and Package Management
@@ -267,14 +343,38 @@ node set1/n3-file-manager/index.js delete missing.txt
 
 [N3 File Not Found](set1/n3-file-manager/screenshots/N3_06_File_Not_Found.png)
 
+
+### N4 - Basic HTTP Server
+
+**Home Page**
+
+![N4 Home Page](set2/n4-server/screenshots/N4_01_Home_Page.png)
+
+**About Page**
+
+[N4 About Page](set2/n4-server/screenshots/N4_02_About_Page.png)
+
+**Contact Page**
+
+[N4 Contact Page](set2/n4-server/screenshots/N4_03_Contact_Page.png)
+
+**404 Page Not Found**
+
+[N4 Page Not Found](set2/n4-server/screenshots/N4_04_Page_Not_Found.png)
+
+
 ## Written Answers
 
 ### N1 - Project Setup and Package Management
 
 [N1 Written Answers](set1/n1-setup/N1_answers.docx)
 
+
 ## Development Status
 
-- **N1:** Program tested successfully; files and documentation prepared.
-- **N2:** Calculator functionality tested successfully; Git documentation and submission verification in progress.
-- **N3:** All five file-management operations tested successfully; GitHub documentation and final commit in progress.
+- **N1:** Program tested successfully; files, screenshots, written answers, and documentation completed.
+- **N2:** Calculator functionality and error handling tested successfully; screenshots and documentation completed.
+- **N3:** All five file-management operations and error handling tested successfully; screenshots and documentation completed.
+- **N4:** HTTP server, page routing, status codes, and response headers tested successfully; screenshots and documentation prepared.
+- **N5:** Pending development.
+- **N6:** Pending development.
