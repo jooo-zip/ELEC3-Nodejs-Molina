@@ -1,3 +1,22 @@
+
+### GET All Students
+GET http://localhost:8000/api/students
+
+
+### GET Single Student
+GET http://localhost:8000/api/students/1
+
+
+### POST Create Student
+POST http://localhost:8000/api/students
+Content-Type: application/json
+
+{
+    "name": "Joseph Ramos Molina Jr.",
+    "section": "IV-BSIT B"
+}
+
+
 ### PUT Update Student
 PUT http://localhost:8000/api/students/4
 Content-Type: application/json
@@ -14,3 +33,12 @@ DELETE http://localhost:8000/api/students/4
 
 ### GET Student Not Found
 GET http://localhost:8000/api/students/4
+
+
+### POST Invalid Student Data
+POST http://localhost:8000/api/students
+Content-Type: application/json
+
+{
+    "name": "Joseph Ramos Molina Jr."
+}
