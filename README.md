@@ -7,15 +7,14 @@
 - **Course:** ELEC 3 - Node.js
 
 
+
 ## Project Description
 
 This repository contains my individual Node.js programming activities for ELEC 3.
 
-The activities cover different Node.js concepts, including project setup, npm package management, CommonJS modules, mathematical functions, command-line arguments, error handling, file management using built-in Node.js modules, HTTP servers, routing, HTTP requests and responses, status codes, and response headers.
-
+The activities cover different Node.js concepts, including project setup, npm package management, CommonJS modules, mathematical functions, command-line arguments, error handling, file management using built-in Node.js modules, HTTP servers, routing, HTTP requests and responses, status codes, response headers, REST-style APIs, CRUD operations, JSON data processing, and input validation.
 
 ## Set 1 - Node.js Fundamentals
-
 - [N1: Project Setup and Package Management](set1/n1-setup/) - A Node.js project that demonstrates npm initialization, package configuration, regular and development dependencies, and executing a JavaScript program using npm start.
 
 - [N2: Modular Calculator](set1/n2-calculator/) - A command-line calculator that uses separate JavaScript modules to perform addition, subtraction, multiplication, division, and average calculations. It also handles division by zero, unknown operations, and invalid inputs.
@@ -23,11 +22,12 @@ The activities cover different Node.js concepts, including project setup, npm pa
 - [N3: File Manager with fs and path](set1/n3-file-manager/) - A command-line file manager that uses the built-in fs and path modules to create, read, update, delete, and list text files. It also displays file information and handles missing files.
 
 
+
 ## Set 2 - Advanced Node.js
 
 - [N4: Basic HTTP Server](set2/n4-server/) - A basic web server that uses the built-in Node.js http module to display Home, About, and Contact pages. It also handles unknown URLs and returns appropriate HTTP status codes and response headers.
 
-- N5: REST-style API (Pending)
+- [N5: REST-style API](set2/n5-api/) - A Student REST API that uses HTTP methods to retrieve, create, update, and delete student records stored in a JavaScript array. It returns JSON responses with appropriate HTTP status codes and handles invalid inputs and missing student records.
 
 - N6: Middleware and API Testing (Pending)
 
@@ -269,6 +269,117 @@ The commands display the HTTP response headers, status codes, and response conte
 To stop the server, press `Ctrl + C` in the terminal where the server is running.
 
 
+### N5 - REST-style API
+
+1. Make sure Node.js is installed.
+2. Open a terminal in the repository's root folder.
+3. Start the API server:
+
+   ```powershell
+   node set2/n5-api/index.js
+   ```
+
+4. Install the REST Client extension by Huachao Mao in Visual Studio Code if it is not already installed.
+5. Open the `request.http` file inside the `n5-api` folder.
+6. Click Send Request above the desired HTTP request.
+
+**Base URL**
+
+http://localhost:8000/api/students
+
+**GET All Students**
+
+```http
+GET http://localhost:8000/api/students
+```
+
+**GET Single Student**
+
+```http
+GET http://localhost:8000/api/students/1
+```
+
+**POST Create Student**
+
+```http
+POST http://localhost:8000/api/students
+Content-Type: application/json
+
+{
+    "name": "Joseph Ramos Molina Jr.",
+    "section": "IV-BSIT B"
+}
+```
+
+**PUT Update Student**
+
+```http
+PUT http://localhost:8000/api/students/4
+Content-Type: application/json
+
+{
+    "name": "Joseph Ramos Molina Jr.",
+    "section": "IV-BSIT A"
+}
+```
+
+**DELETE Remove Student**
+
+```http
+DELETE http://localhost:8000/api/students/4
+```
+
+The program uses a JavaScript array to store three initial student records and performs CRUD operations through HTTP requests.
+
+For repeatable testing, restart the server before executing the requests in order. Use the student ID returned by the POST request for the succeeding PUT and DELETE operations.
+
+**Files used:**
+
+- `index.js` - Contains the HTTP server, student records, API endpoints, JSON responses, input validation, and error handling.
+- `request.http` - Contains HTTP requests used to test the API using the REST Client extension.
+- `README.md` - Contains the API endpoint documentation and instructions.
+
+The program uses the built-in Node.js `http` module and does not require additional npm packages.
+
+It uses `JSON.stringify()` to convert JavaScript data into JSON responses and `JSON.parse()` to convert JSON request data into JavaScript objects.
+
+The program also uses `push()`, `findIndex()`, and `splice()` to manage student records.
+
+**HTTP Status Codes**
+
+- `200 OK` - Indicates a successful retrieval, update, or deletion.
+- `201 Created` - Indicates that a new student record was successfully created.
+- `400 Bad Request` - Indicates invalid JSON or missing required student information.
+- `404 Not Found` - Indicates that the student or requested endpoint does not exist.
+- `405 Method Not Allowed` - Indicates an unsupported HTTP method.
+
+**Error Handling**
+
+The API displays clear error messages when users request nonexistent student records or provide invalid student information.
+
+To test a nonexistent student:
+
+```http
+GET http://localhost:8000/api/students/999
+```
+
+To test invalid student data:
+
+```http
+POST http://localhost:8000/api/students
+Content-Type: application/json
+
+{
+    "name": "Joseph Ramos Molina Jr."
+}
+```
+
+The API stores its data temporarily in memory. Restarting the server restores the original three student records.
+
+For additional information, see the [N5 API Endpoint Documentation](set2/n5-api/README.md).
+
+To stop the server, press `Ctrl + C` in the terminal where the server is running.
+
 ## Screenshots
 
 ### N1 - Project Setup and Package Management
@@ -370,11 +481,43 @@ To stop the server, press `Ctrl + C` in the terminal where the server is running
 [N1 Written Answers](set1/n1-setup/N1_answers.docx)
 
 
+### N5 - REST-style API
+
+**GET All Students**
+
+![N5 GET All Students](set2/n5-api/screenshots/N5_01_GET_All_Students.png)
+
+**GET Single Student**
+
+[N5 GET Single Student](set2/n5-api/screenshots/N5_02_GET_Single_Student.png)
+
+**POST Create Student**
+
+[N5 POST Create Student](set2/n5-api/screenshots/N5_03_POST_Create_Student.png)
+
+**PUT Update Student**
+
+[N5 PUT Update Student](set2/n5-api/screenshots/N5_04_PUT_Update_Student.png)
+
+**DELETE Remove Student**
+
+[N5 DELETE Remove Student](set2/n5-api/screenshots/N5_05_DELETE_Remove_Student.png)
+
+**404 Student Not Found**
+
+[N5 Student Not Found](set2/n5-api/screenshots/N5_06_Student_Not_Found.png)
+
+**400 Invalid Student Data**
+
+[N5 Invalid Student Data](set2/n5-api/screenshots/N5_07_Invalid_Student_Data.png)
+
+
+
 ## Development Status
 
 - **N1:** Program tested successfully; files, screenshots, written answers, and documentation completed.
 - **N2:** Calculator functionality and error handling tested successfully; screenshots and documentation completed.
 - **N3:** All five file-management operations and error handling tested successfully; screenshots and documentation completed.
-- **N4:** HTTP server, page routing, status codes, and response headers tested successfully; screenshots and documentation prepared.
-- **N5:** Pending development.
+- **N4:** HTTP server, page routing, status codes, and response headers tested successfully; screenshots and documentation completed.
+- **N5:** Student REST API, CRUD operations, and error-handling tests performed; screenshots and endpoint documentation prepared.
 - **N6:** Pending development.
